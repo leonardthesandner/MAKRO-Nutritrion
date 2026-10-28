@@ -5,227 +5,197 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>makro. — Performance Nutrition, wissenschaftlich entwickelt</title>
 <meta name="description" content="makro. n°1 liefert 30g Carbs pro Sachet aus einer Maltodextrin-Isomaltulose-Fructose-Matrix (2:1 Carb-Mix) für gleichmäßige Energiefreisetzung ohne Blutzucker-Crash.">
-<link rel="stylesheet" href="styles.css?v=11">
+<link rel="stylesheet" href="styles.css?v=18">
 </head>
 <body>
+<a class="skip" href="#main">Zum Inhalt springen</a>
 
 <header class="site-header">
-  <div class="container header-inner">
-    <div class="logo">makro<span class="dot">.</span></div>
-    <nav class="nav">
-      <a href="#produkte">Produkte</a>
+  <div class="wrap header-row">
+    <a href="/" class="logo" aria-label="makro. Startseite">makro<span class="dot">.</span></a>
+    <nav class="nav" aria-label="Hauptnavigation">
+      <a href="#rechner">Gel-Rechner</a>
       <a href="#wissenschaft">Wissenschaft</a>
+      <a href="/n1/">n°1</a>
     </nav>
-    <a href="/n1/#kaufen" class="btn btn-primary">Jetzt kaufen</a>
-    <button class="nav-toggle" id="navToggle" aria-label="Menü öffnen">
-      <span></span><span></span><span></span>
+    <a href="#kaufen" class="btn btn-primary btn-sm header-cta">Jetzt kaufen</a>
+    <button class="nav-toggle" id="navToggle" type="button" aria-label="Menü öffnen" aria-expanded="false" aria-controls="navMobile">
+      <span class="nav-toggle-bars"></span>
     </button>
   </div>
-  <nav class="nav-mobile" id="navMobile">
-    <a href="#produkte">Produkte</a>
+  <nav class="nav-mobile" id="navMobile" aria-label="Mobile Navigation">
+    <a href="#rechner">Gel-Rechner</a>
     <a href="#wissenschaft">Wissenschaft</a>
+    <a href="/n1/">n°1</a>
   </nav>
 </header>
 
-<main>
+<main id="main">
 
-  <!-- BANNER -->
-  <section class="banner">
-    <video src="assets/video/waves-bw.mp4" autoplay loop muted playsinline></video>
-    <a href="#produkte" class="banner-overlay">
-      <span class="eyebrow">Performance Nutrition</span>
-      <h2>makro.</h2>
-    </a>
-    <span class="banner-scroll">Scroll</span>
+  <section class="banner" aria-label="makro.">
+    <video src="assets/video/waves-bw.mp4" autoplay loop muted playsinline aria-hidden="true"></video>
+    <p class="banner-mark">makro<span class="dot">.</span></p>
+    <button class="banner-toggle" type="button" aria-pressed="false" aria-label="Hintergrundvideo pausieren">
+      <svg class="icon-pause" viewBox="0 0 18 18" aria-hidden="true"><rect x="3" y="2" width="4" height="14" rx="1"/><rect x="11" y="2" width="4" height="14" rx="1"/></svg>
+      <svg class="icon-play" viewBox="0 0 18 18" aria-hidden="true"><path d="M4 2l12 7-12 7z"/></svg>
+    </button>
   </section>
 
-  <!-- BUY -->
-  <section class="hero-buy-section">
-    <div class="container">
-      <div class="hero-buy" data-reveal>
-        <div class="hero-buy-head">
-          <span class="product-no">n°1</span>
-          <span class="product-tag">Jetzt bestellen</span>
+  <section class="buy-section" id="kaufen" aria-labelledby="buy-title">
+    <div class="wrap">
+      <div class="buy-frame on-dark">
+        <div class="buy-frame-head">
+          <p class="buy-frame-title" aria-hidden="true">n°1</p>
+          <h2 class="buy-frame-note" id="buy-title">Versandkostenfrei ab 40&nbsp;€</h2>
         </div>
-        <div class="hero-buy-list">
-          <div class="hero-buy-item buy-picker">
-            <img src="assets/img/n1-sachet.png" alt="makro n°1 Energy Gel" class="buy-photo">
-            <div class="buy-tabs" role="tablist">
-              <button class="buy-tab is-active" type="button" data-target="product-component-1789582864207">Einzeln<span>2,49&nbsp;€</span></button>
-              <button class="buy-tab" type="button" data-target="product-component-1789582965822">12er-Pack<span>24,99&nbsp;€</span></button>
-              <button class="buy-tab" type="button" data-target="product-component-1789582994146">3× 12er<span>64,99&nbsp;€</span></button>
-            </div>
-            <div class="buy-widgets">
-              <div id="product-component-1789582864207" class="buy-widget is-active"></div>
-              <div id="product-component-1789582965822" class="buy-widget"></div>
-              <div id="product-component-1789582994146" class="buy-widget"></div>
-            </div>
+        <div class="buy-tile buy-picker">
+          <img src="assets/img/n1-sachet.png" alt="makro n°1 Energy Gel, Sachet in Stein-Grau mit schwarzer Schrift" class="buy-photo" width="200" height="300" loading="lazy">
+          <div class="buy-tabs" role="tablist" aria-label="Packungsgröße">
+            <button class="buy-tab" id="tab-single" type="button" role="tab" aria-selected="true" aria-controls="product-component-1789582864207" data-target="product-component-1789582864207">Einzeln<span>2,49&nbsp;€</span></button>
+            <button class="buy-tab" id="tab-12" type="button" role="tab" aria-selected="false" tabindex="-1" aria-controls="product-component-1789582965822" data-target="product-component-1789582965822">12er-Pack<span>24,99&nbsp;€</span></button>
+            <button class="buy-tab" id="tab-36" type="button" role="tab" aria-selected="false" tabindex="-1" aria-controls="product-component-1789582994146" data-target="product-component-1789582994146">3× 12er<span>64,99&nbsp;€</span></button>
+          </div>
+          <div class="buy-widgets">
+            <div id="product-component-1789582864207" class="buy-widget is-active" role="tabpanel" aria-labelledby="tab-single"></div>
+            <div id="product-component-1789582965822" class="buy-widget" role="tabpanel" aria-labelledby="tab-12"></div>
+            <div id="product-component-1789582994146" class="buy-widget" role="tabpanel" aria-labelledby="tab-36"></div>
           </div>
         </div>
       </div>
     </div>
   </section>
 
-  <!-- HERO -->
-  <section class="hero">
-    <div class="container hero-text" data-reveal>
-      <span class="eyebrow">Entwickelt mit Sportwissenschaftlern</span>
+  <section class="statement">
+    <div class="wrap">
+      <p class="statement-claim">Entwickelt mit Sportwissenschaftlern</p>
       <h1>Energie, die auf Daten basiert — nicht auf Marketing.</h1>
       <p class="lead">makro. n°1 liefert 30g Carbs pro Sachet aus einer Maltodextrin-Isomaltulose-Fructose-Matrix (2:1 Carb-Mix) für gleichmäßige Energiefreisetzung ohne Blutzucker-Crash.</p>
-      <div class="hero-cta">
-        <a href="#produkte" class="btn btn-primary">Produkte ansehen</a>
-        <a href="#wissenschaft" class="btn btn-ghost">Studienlage prüfen</a>
+      <dl class="label-row">
+        <div><dt>Carb-Quellen</dt><dd>3</dd></div>
+        <div><dt>Carbs pro Sachet</dt><dd>30&nbsp;g</dd></div>
+        <div><dt>Netto</dt><dd>60&nbsp;g</dd></div>
+      </dl>
+      <a class="statement-link" href="#wissenschaft">Studienlage ansehen</a>
+    </div>
+  </section>
+
+  <section class="calc on-dark" id="rechner" aria-labelledby="rechner-title">
+    <div class="wrap calc-grid">
+      <div>
+        <h2 id="rechner-title">Wie viele Gele brauchst du?</h2>
+        <p class="lead">Verzehrempfehlung: 1 bis 3 Gele pro Stunde, mit Wasser. Ein Gel liefert 30&nbsp;g Carbs.</p>
       </div>
-      <div class="hero-stats">
-        <div><strong data-count="3">0</strong><span>Carb-Quellen</span></div>
-        <div><strong data-count="30g">0g</strong><span>Carbs / Sachet</span></div>
+      <div class="calc-panel">
+        <label class="calc-label" for="hours">Dauer deiner Belastung</label>
+        <div class="calc-hours"><output id="hoursOut" for="hours">3</output><span>Stunden</span></div>
+        <input type="range" id="hours" min="1" max="8" step="1" value="3">
+        <dl class="label-row label-row-2">
+          <div><dt>Gele</dt><dd id="gelsOut">3–9</dd></div>
+          <div><dt>Carbs</dt><dd id="carbsOut">90–270&nbsp;g</dd></div>
+        </dl>
+        <p class="calc-result" id="calcStatus" role="status" aria-atomic="true">Für 3 Stunden: 3 bis 9 Gele. Das 12er-Pack reicht.</p>
+        <button class="btn btn-light" id="calcPick" type="button">12er-Pack wählen</button>
       </div>
     </div>
   </section>
 
-  <!-- TRUST BAR -->
-  <section class="trust-bar">
-    <div class="container trust-inner">
-      <span>Versandkostenfrei ab 40&nbsp;€</span>
-      <span>Laborgeprüfte Inhaltsstoffe</span>
-      <span>Glutenfrei</span>
-      <span>Vegan</span>
-      <span>Made in Germany</span>
-      <span>Informed Sport*</span>
-    </div>
-  </section>
-
-  <!-- PRODUKTE -->
-  <section id="produkte" class="products">
-    <span class="section-tag">01 / Sortiment</span>
-    <div class="container">
-      <div class="section-head" data-reveal>
-        <span class="eyebrow">Sortiment</span>
-        <h2>Eine Formel, ein Prinzip: messbare Wirkung</h2>
-        <p>Auf einen physiologischen Anwendungsfall ausgelegt — Energiezufuhr während der Belastung.</p>
-      </div>
-      <div class="product-grid product-grid-single" data-reveal>
-
-        <article class="product-card">
-          <div class="product-swiper">
-            <div class="product-swiper-track">
-              <div class="swiper-slide"><img src="assets/img/n1-sachet.png" alt="makro n°1 Sachet"></div>
-              <div class="swiper-slide"><div class="visual-frame"><span class="visual-frame-tag">Box — Foto folgt</span></div></div>
-              <div class="swiper-slide"><img src="assets/img/n1-nutrition.png" alt="makro n°1 Zutaten und Nährwertangaben"></div>
-            </div>
-            <button class="swiper-arrow swiper-prev" aria-label="Vorheriges Bild">‹</button>
-            <button class="swiper-arrow swiper-next" aria-label="Nächstes Bild">›</button>
-            <div class="swiper-dots">
-              <span class="swiper-dot active"></span>
-              <span class="swiper-dot"></span>
-              <span class="swiper-dot"></span>
-            </div>
-          </div>
-          <div class="product-card-top">
-            <span class="product-no">n°1</span>
-            <span class="product-tag">Endurance</span>
-          </div>
-          <h3>Energy Gel</h3>
-          <p>30g Carbs (Maltodextrin, Isomaltulose, Fructose — 2:1 Carb-Mix) für lang anhaltende, gleichmäßige Energie ohne Magenprobleme.</p>
-          <ul class="spec-list">
-            <li><span>Carbs</span><strong>30 g</strong></li>
-            <li><span>Net Wt.</span><strong>60 g</strong></li>
-          </ul>
-          <a href="/n1/#kaufen" class="btn btn-outline">Jetzt kaufen</a>
-        </article>
-
-      </div>
-    </div>
-  </section>
-
-  <!-- WISSENSCHAFT -->
-  <section id="wissenschaft" class="section-dark">
-    <span class="section-tag">02 / Wissenschaft</span>
-    <div class="container science-inner">
-      <div class="science-text" data-reveal>
-        <span class="eyebrow">Die Wissenschaft dahinter</span>
-        <h2>Jede Dosierung ist literaturbasiert.</h2>
+  <section id="wissenschaft" class="science" aria-labelledby="wissenschaft-title">
+    <div class="wrap science-grid">
+      <div>
+        <h2 id="wissenschaft-title">Jede Dosierung ist literaturbasiert.</h2>
         <p class="lead">Wir formulieren auf Basis peer-reviewter Studien zu Substratverwertung, Glykogen-Resynthese und Magen-Darm-Toleranz — keine proprietären "Geheimformeln".</p>
 
         <div class="accordion">
-          <div class="accordion-item active">
-            <button class="accordion-trigger">
-              <span>Maltodextrin, Isomaltulose &amp; Fructose — der 2:1 Carb-Mix</span>
-              <span class="accordion-icon">+</span>
-            </button>
-            <div class="accordion-panel">
+          <div class="accordion-item is-open">
+            <h3><button class="accordion-trigger" type="button" aria-expanded="true" aria-controls="acc-1" id="acc-1-btn">
+              <span>Maltodextrin, Isomaltulose &amp; Fructose — der 2:1 Carb-Mix</span><span class="accordion-icon" aria-hidden="true"></span>
+            </button></h3>
+            <div class="accordion-panel" id="acc-1" role="region" aria-labelledby="acc-1-btn"><div>
               <p>30g Carbs pro Sachet aus 50% Maltodextrin, 33% Isomaltulose und 17% Fructose. Schnell verfügbares Maltodextrin liefert sofortige Energie, langsam hydrolysierte Isomaltulose (Glyk. Index ≈ 32) sorgt für eine flachere, anhaltende Blutzuckerkurve — ergänzt durch Fructose als zusätzliche, parallel verstoffwechselte Energiequelle.</p>
-            </div>
+            </div></div>
           </div>
           <div class="accordion-item">
-            <button class="accordion-trigger">
-              <span>Multi-Transportable Carbohydrates</span>
-              <span class="accordion-icon">+</span>
-            </button>
-            <div class="accordion-panel">
+            <h3><button class="accordion-trigger" type="button" aria-expanded="false" aria-controls="acc-2" id="acc-2-btn">
+              <span>Multi-Transportable Carbohydrates</span><span class="accordion-icon" aria-hidden="true"></span>
+            </button></h3>
+            <div class="accordion-panel" id="acc-2" role="region" aria-labelledby="acc-2-btn"><div>
               <p>Maltodextrin und Isomaltulose werden über SGLT1 aufgenommen, Fructose separat über GLUT5. Diese duale Aufnahme erhöht die maximale Oxidationsrate exogener Kohlenhydrate und reduziert gastrointestinale Beschwerden bei hohen Zufuhrmengen.</p>
-            </div>
+            </div></div>
           </div>
           <div class="accordion-item">
-            <button class="accordion-trigger">
-              <span>Natrium &amp; Kalium</span>
-              <span class="accordion-icon">+</span>
-            </button>
-            <div class="accordion-panel">
+            <h3><button class="accordion-trigger" type="button" aria-expanded="false" aria-controls="acc-3" id="acc-3-btn">
+              <span>Natrium &amp; Kalium</span><span class="accordion-icon" aria-hidden="true"></span>
+            </button></h3>
+            <div class="accordion-panel" id="acc-3" role="region" aria-labelledby="acc-3-btn"><div>
               <p>Über Natriumcitrat und Kaliumchlorid liefert n°1 die zentralen Elektrolyte, die bei Schweißverlust während langer Belastung verloren gehen — für Flüssigkeitshaushalt und Muskelfunktion. Mit natürlichem Cola-Aroma.</p>
-            </div>
+            </div></div>
           </div>
         </div>
 
-        <div class="study-links">
-          <a href="https://pubmed.ncbi.nlm.nih.gov/20543751/" target="_blank" rel="noopener">Studie: PubMed 20543751 ↗</a>
-          <a href="https://pubmed.ncbi.nlm.nih.gov/19671200/" target="_blank" rel="noopener">Studie: PubMed 19671200 ↗</a>
+        <div class="studies">
+          <a href="https://pubmed.ncbi.nlm.nih.gov/20543751/" target="_blank" rel="noopener">Studie PubMed 20543751 (neuer Tab)</a>
+          <a href="https://pubmed.ncbi.nlm.nih.gov/19671200/" target="_blank" rel="noopener">Studie PubMed 19671200 (neuer Tab)</a>
         </div>
       </div>
 
-      <div class="science-visual" data-reveal>
-        <div class="chart-card">
-          <h4>Blutzuckerverlauf nach Einnahme</h4>
-          <svg viewBox="0 0 360 220" class="chart">
-            <defs>
-              <linearGradient id="fillRed" x1="0" y1="0" x2="0" y2="1">
-                <stop offset="0%" stop-color="#d6443c" stop-opacity="0.22"/>
-                <stop offset="100%" stop-color="#d6443c" stop-opacity="0"/>
-              </linearGradient>
-              <linearGradient id="fillLight" x1="0" y1="0" x2="0" y2="1">
-                <stop offset="0%" stop-color="#f6f4ee" stop-opacity="0.14"/>
-                <stop offset="100%" stop-color="#f6f4ee" stop-opacity="0"/>
-              </linearGradient>
-            </defs>
+      <figure class="chart-card">
+        <h3>Blutzuckerverlauf nach Einnahme</h3>
+        <svg viewBox="0 0 360 220" class="chart" role="img" aria-labelledby="chart-title chart-desc">
+          <title id="chart-title">Blutzuckerverlauf nach Einnahme</title>
+          <desc id="chart-desc">Herkömmlicher Zucker lässt den Blutzucker nach etwa 30 Minuten stark auf rund 100 Prozent über Ausgangswert steigen und danach unter den Ausgangswert fallen. makro. n°1 steigt auf etwa 50 bis 60 Prozent und fällt über 90 Minuten gleichmäßig ab.</desc>
+          <defs>
+            <linearGradient id="fillRed" x1="0" y1="0" x2="0" y2="1">
+              <stop offset="0%" stop-color="#6b6963" stop-opacity="0.16"/>
+              <stop offset="100%" stop-color="#6b6963" stop-opacity="0"/>
+            </linearGradient>
+            <linearGradient id="fillInk" x1="0" y1="0" x2="0" y2="1">
+              <stop offset="0%" stop-color="#000" stop-opacity="0.1"/>
+              <stop offset="100%" stop-color="#000" stop-opacity="0"/>
+            </linearGradient>
+          </defs>
 
-            <line x1="40" y1="20" x2="40" y2="170" stroke="#f6f4ee" stroke-opacity="0.18"/>
-            <line x1="40" y1="170" x2="340" y2="170" stroke="#f6f4ee" stroke-opacity="0.18"/>
-            <line x1="40" y1="120" x2="340" y2="120" stroke="#f6f4ee" stroke-opacity="0.1" stroke-dasharray="4 4"/>
-            <line x1="40" y1="70" x2="340" y2="70" stroke="#f6f4ee" stroke-opacity="0.1" stroke-dasharray="4 4"/>
+          <line x1="40" y1="20" x2="40" y2="170" stroke="#000" stroke-opacity="0.35"/>
+          <line x1="40" y1="170" x2="340" y2="170" stroke="#000" stroke-opacity="0.35"/>
+          <line x1="40" y1="120" x2="340" y2="120" stroke="#000" stroke-opacity="0.12" stroke-dasharray="4 4"/>
+          <line x1="40" y1="70" x2="340" y2="70" stroke="#000" stroke-opacity="0.12" stroke-dasharray="4 4"/>
+          <line x1="40" y1="150" x2="340" y2="150" stroke="#000" stroke-opacity="0.25" stroke-dasharray="2 4"/>
 
-            <line x1="40" y1="150" x2="340" y2="150" stroke="#f6f4ee" stroke-opacity="0.28" stroke-dasharray="2 4"/>
+          <path d="M40,150 C75,150 85,30 130,38 C160,44 185,100 205,150 C218,180 235,198 265,195 C295,192 320,182 340,172 L340,170 L40,170 Z" fill="url(#fillRed)"/>
+          <path d="M40,150 C70,150 100,90 140,82 C190,76 240,90 290,105 C315,112 330,117 340,121 L340,170 L40,170 Z" fill="url(#fillInk)"/>
 
-            <path d="M40,150 C75,150 85,30 130,38 C160,44 185,100 205,150 C218,180 235,198 265,195 C295,192 320,182 340,172 L340,170 L40,170 Z" fill="url(#fillRed)"/>
-            <path d="M40,150 C70,150 100,90 140,82 C190,76 240,90 290,105 C315,112 330,117 340,121 L340,170 L40,170 Z" fill="url(#fillLight)"/>
+          <path d="M40,150 C75,150 85,30 130,38 C160,44 185,100 205,150 C218,180 235,198 265,195 C295,192 320,182 340,172" fill="none" stroke="#6b6963" stroke-width="3" stroke-linecap="round" stroke-dasharray="8 6"/>
+          <path d="M40,150 C70,150 100,90 140,82 C190,76 240,90 290,105 C315,112 330,117 340,121" fill="none" stroke="#000" stroke-width="3.5" stroke-linecap="round"/>
 
-            <path d="M40,150 C75,150 85,30 130,38 C160,44 185,100 205,150 C218,180 235,198 265,195 C295,192 320,182 340,172" fill="none" stroke="#d6443c" stroke-width="3" stroke-linecap="round"/>
-            <path d="M40,150 C70,150 100,90 140,82 C190,76 240,90 290,105 C315,112 330,117 340,121" fill="none" stroke="#f6f4ee" stroke-width="3" stroke-linecap="round"/>
+          <text x="34" y="174" text-anchor="end">0</text>
+          <text x="34" y="124" text-anchor="end">+50%</text>
+          <text x="34" y="74" text-anchor="end">+100%</text>
 
-            <text x="34" y="174" text-anchor="end" font-size="10" fill="#9a9a9e">0</text>
-            <text x="34" y="124" text-anchor="end" font-size="10" fill="#9a9a9e">+50%</text>
-            <text x="34" y="74" text-anchor="end" font-size="10" fill="#9a9a9e">+100%</text>
+          <text x="40" y="190">0</text>
+          <text x="130" y="190" text-anchor="middle">30 min</text>
+          <text x="240" y="190" text-anchor="middle">60 min</text>
+          <text x="340" y="190" text-anchor="end">90 min</text>
+          <text x="190" y="211" text-anchor="middle">Zeit nach Einnahme</text>
+        </svg>
+        <figcaption class="chart-legend">
+          <span><svg viewBox="0 0 28 8" aria-hidden="true"><line x1="0" y1="4" x2="28" y2="4" stroke="#6b6963" stroke-width="3" stroke-dasharray="7 4"/></svg>herkömmlicher Zucker</span>
+          <span><svg viewBox="0 0 28 8" aria-hidden="true"><line x1="0" y1="4" x2="28" y2="4" stroke="#000" stroke-width="3.5"/></svg>makro. n°1</span>
+        </figcaption>
+      </figure>
+    </div>
+  </section>
 
-            <text x="40" y="195" font-size="10" fill="#9a9a9e">0</text>
-            <text x="130" y="195" text-anchor="middle" font-size="10" fill="#9a9a9e">30 min</text>
-            <text x="240" y="195" text-anchor="middle" font-size="10" fill="#9a9a9e">60 min</text>
-            <text x="340" y="195" text-anchor="end" font-size="10" fill="#9a9a9e">90 min</text>
-            <text x="190" y="213" text-anchor="middle" font-size="10" fill="#9a9a9e" opacity="0.8">Zeit nach Einnahme</text>
-          </svg>
-          <div class="chart-legend">
-            <span><i class="dot-red"></i> herkömmlicher Zucker</span>
-            <span><i class="dot-light"></i> makro. n°1</span>
-          </div>
-        </div>
+  <section class="pack" aria-labelledby="pack-title">
+    <div class="wrap pack-grid">
+      <img class="pack-label" src="assets/img/n1-nutrition.png" alt="makro n°1 Zutaten und Nährwertangaben auf der Packung" width="327" height="556" loading="lazy">
+      <div>
+        <h2 id="pack-title">Auf der Packung</h2>
+        <ul class="claims">
+          <li>Laborgeprüfte Inhaltsstoffe</li>
+          <li>Glutenfrei</li>
+          <li>Vegan</li>
+          <li>Made in Germany</li>
+          <li>Informed Sport*</li>
+        </ul>
       </div>
     </div>
   </section>
@@ -233,18 +203,18 @@
 </main>
 
 <footer class="site-footer">
-  <div class="container footer-inner">
-    <div class="logo">makro<span class="dot">.</span></div>
+  <div class="wrap footer-row">
+    <a href="/" class="logo" aria-label="makro. Startseite">makro<span class="dot">.</span></a>
     <p>© 2026 MAKRO Nutrition. Alle Angaben ohne Gewähr. *Zertifizierung in Vorbereitung.</p>
-    <div class="footer-links">
-      <a href="/impressum/" class="footer-link">Impressum</a>
-      <a href="/agb/" class="footer-link">AGB</a>
-      <a href="/datenschutz/" class="footer-link">Datenschutz</a>
-    </div>
+    <nav class="footer-links" aria-label="Rechtliches">
+      <a href="/impressum/">Impressum</a>
+      <a href="/agb/">AGB</a>
+      <a href="/datenschutz/">Datenschutz</a>
+    </nav>
   </div>
 </footer>
 
-<script src="script.js?v=11"></script>
-<script src="assets/js/shopify-buy.js?v=3"></script>
+<script src="script.js?v=18"></script>
+<script src="assets/js/shopify-buy.js?v=5"></script>
 </body>
 </html>

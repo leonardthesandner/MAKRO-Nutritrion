@@ -3,52 +3,47 @@
   var STOREFRONT_TOKEN = '0bfbb908d5e1305df86a766ad9e2bf1e';
   var SCRIPT_URL = 'https://sdks.shopifycdn.com/buy-button/latest/buy-button-storefront.min.js';
   var FONT = '-apple-system, "Inter", "Segoe UI", Helvetica, Arial, sans-serif';
+  var INK = '#000000';
+  var ACCENT = '#55534d';
 
   var buttonStyle = {
     'font-family': FONT,
-    'font-size': '0.92rem',
-    'font-weight': '600',
-    'padding-top': '13px',
-    'padding-bottom': '13px',
-    'padding-left': '26px',
-    'padding-right': '26px',
+    'font-size': '1rem',
+    'font-weight': '700',
+    'padding-top': '14px',
+    'padding-bottom': '14px',
+    'padding-left': '28px',
+    'padding-right': '28px',
     'color': '#ffffff',
-    'background-color': '#101012',
-    ':hover': { 'background-color': '#d6443c', 'color': '#ffffff' },
-    ':focus': { 'background-color': '#d6443c' },
+    'background-color': INK,
+    ':hover': { 'background-color': ACCENT, 'color': '#ffffff' },
+    ':focus': { 'background-color': ACCENT },
     'border-radius': '999px',
+  };
+
+  var centered = { 'text-align': 'center', 'font-family': FONT };
+  var sharedStyles = {
+    product: {
+      'text-align': 'center',
+      'padding-top': '0',
+      '@media (min-width: 601px)': { 'max-width': '100%', 'margin-left': '0', 'margin-bottom': '0' },
+    },
+    title: { 'text-align': 'center', 'font-family': FONT, 'font-size': '1.125rem', 'font-weight': '700', color: INK },
+    price: { 'text-align': 'center', 'font-family': FONT, 'font-size': '1.5rem', 'font-weight': '800', color: INK },
+    description: centered,
+    button: buttonStyle,
+    quantityInput: { 'font-family': FONT, 'font-size': '1rem', 'padding-top': '12px', 'padding-bottom': '12px', margin: '0 auto' },
   };
 
   var options = {
     product: {
       contents: { img: false, title: true, price: true, button: true },
-      styles: {
-        product: {
-          'text-align': 'center',
-          'padding-top': '0',
-          '@media (min-width: 601px)': { 'max-width': '100%', 'margin-left': '0', 'margin-bottom': '0' },
-        },
-        title: { 'text-align': 'center' },
-        price: { 'text-align': 'center' },
-        description: { 'text-align': 'center' },
-        button: buttonStyle,
-        quantityInput: { 'font-family': FONT, 'font-size': '0.92rem', 'padding-top': '12px', 'padding-bottom': '12px', margin: '0 auto' },
-      },
+      styles: sharedStyles,
       text: { button: 'In den Warenkorb' },
     },
     modalProduct: {
       contents: { img: false, imgWithCarousel: true, button: false, buttonWithQuantity: true },
-      styles: {
-        product: {
-          'text-align': 'center',
-          '@media (min-width: 601px)': { 'max-width': '100%', 'margin-left': '0', 'margin-bottom': '0' },
-        },
-        title: { 'text-align': 'center' },
-        price: { 'text-align': 'center' },
-        description: { 'text-align': 'center' },
-        button: buttonStyle,
-        quantityInput: { 'font-family': FONT, 'font-size': '0.92rem', 'padding-top': '12px', 'padding-bottom': '12px', margin: '0 auto' },
-      },
+      styles: sharedStyles,
       text: { button: 'In den Warenkorb' },
     },
     option: {},
@@ -60,9 +55,9 @@
       styles: {
         toggle: {
           'font-family': FONT,
-          'background-color': '#101012',
-          ':hover': { 'background-color': '#d6443c' },
-          ':focus': { 'background-color': '#d6443c' },
+          'background-color': INK,
+          ':hover': { 'background-color': ACCENT },
+          ':focus': { 'background-color': ACCENT },
         },
         count: { 'font-size': '14px', color: '#ffffff', ':hover': { color: '#ffffff' } },
         iconPath: { fill: '#ffffff' },
