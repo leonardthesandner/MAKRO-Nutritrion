@@ -93,29 +93,16 @@ if (hours) {
   update();
 }
 
-/* Banner-Video: pausierbar, respektiert Reduced Motion, pausiert außerhalb des Bildschirms */
+/* Banner-Video: steht bei Reduced Motion, pausiert außerhalb des Bildschirms */
 const bannerVideo = document.querySelector('.banner video');
-const bannerToggle = document.querySelector('.banner-toggle');
-if (bannerVideo && bannerToggle) {
-  let userPaused = reduceMotion;
-  const sync = () => bannerToggle.setAttribute('aria-pressed', String(bannerVideo.paused));
+if (bannerVideo) {
   const play = () => { const p = bannerVideo.play(); if (p && p.catch) p.catch(() => {}); };
-
-  if (reduceMotion) bannerVideo.pause();
-  sync();
-  bannerVideo.addEventListener('play', sync);
-  bannerVideo.addEventListener('pause', sync);
-
-  bannerToggle.addEventListener('click', () => {
-    userPaused = !bannerVideo.paused;
-    if (bannerVideo.paused) play(); else bannerVideo.pause();
-  });
-
-  if ('IntersectionObserver' in window) {
+  if (reduceMotion) {
+    bannerVideo.removeAttribute('autoplay');
+    bannerVideo.pause();
+  } else if ('IntersectionObserver' in window) {
     new IntersectionObserver(entries => {
-      entries.forEach(entry => {
-        if (entry.isIntersecting) { if (!userPaused) play(); } else bannerVideo.pause();
-      });
+      entries.forEach(entry => { if (entry.isIntersecting) play(); else bannerVideo.pause(); });
     }, { threshold: 0.05 }).observe(bannerVideo);
   }
 }

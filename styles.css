@@ -30,7 +30,9 @@
 
   --max: 1160px;
   --gutter: clamp(20px, 5vw, 40px);
-  --header-h: 72px;
+  --row-h: 72px;
+  --announce-h: 32px;
+  --header-h: calc(var(--row-h) + var(--announce-h));
   --ease: cubic-bezier(0.2, 0.7, 0.2, 1);
 }
 
@@ -132,7 +134,8 @@ p { max-width: 64ch; }
   background: var(--paper);
   border-bottom: 1px solid var(--line);
 }
-.header-row { display: flex; align-items: center; gap: var(--s2); min-height: var(--header-h); }
+.announce { display: flex; align-items: center; justify-content: center; max-width: none; height: var(--announce-h); background: var(--ink); color: #fff; font-size: 0.875rem; font-weight: 600; }
+.header-row { display: flex; align-items: center; gap: var(--s2); min-height: var(--row-h); }
 .logo { font-size: 1.625rem; font-weight: 800; letter-spacing: -0.04em; line-height: 1; text-decoration: none; color: var(--ink); }
 .logo .dot { color: var(--dot); }
 .nav { display: flex; gap: var(--s4); margin-left: var(--s5); }
@@ -197,26 +200,6 @@ p { max-width: 64ch; }
   white-space: nowrap;
 }
 .banner-mark .dot { color: var(--dot); }
-.banner-toggle {
-  position: absolute;
-  right: var(--s3);
-  top: var(--s3);
-  display: grid;
-  place-items: center;
-  width: 44px;
-  height: 44px;
-  padding: 0;
-  background: rgba(255, 255, 255, 0.92);
-  border: 0;
-  border-radius: 50%;
-  color: var(--ink);
-  cursor: pointer;
-}
-.banner-toggle:hover { background: #fff; }
-.banner-toggle svg { width: 18px; height: 18px; fill: currentColor; }
-.banner-toggle .icon-play { display: none; }
-.banner-toggle[aria-pressed="true"] .icon-play { display: block; }
-.banner-toggle[aria-pressed="true"] .icon-pause { display: none; }
 
 @keyframes rise {
   from { opacity: 0; transform: translateY(24px); }
@@ -274,7 +257,23 @@ p { max-width: 64ch; }
 
 .buy-widgets { position: relative; padding: var(--s2) var(--s2) var(--s3); }
 .buy-widgets .buy-widget { visibility: hidden !important; position: absolute !important; top: 0; left: 0; width: 100%; pointer-events: none; }
-.buy-widgets .buy-widget.is-active { visibility: visible !important; position: static !important; pointer-events: auto; }
+.buy-widgets .buy-widget.is-active { visibility: visible !important; position: static !important; margin-inline: auto; pointer-events: auto; }
+
+.buy-solo { max-width: 520px; margin-inline: auto; }
+.buy-consent { display: grid; justify-items: center; gap: var(--s2); text-align: center; }
+.buy-consent p { font-size: 0.9375rem; color: var(--muted); max-width: 36ch; }
+.buy-consent a { font-size: 0.875rem; color: var(--muted); }
+.sr-only { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+
+/* ==========================================================================
+   Cookie-Abfrage
+   ========================================================================== */
+.consent { position: fixed; left: 0; right: 0; bottom: 0; z-index: 2147483000; max-height: 70vh; overflow: auto; background: #fff; border-top: 3px solid var(--ink); padding: var(--s3) 0; box-shadow: 0 -12px 32px rgba(0, 0, 0, 0.18); }
+.consent-row { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: var(--s2) var(--s5); }
+.consent h2 { font-size: 1.125rem; letter-spacing: -0.01em; margin-bottom: 4px; }
+.consent p { font-size: 0.9375rem; color: var(--muted); max-width: 60ch; }
+.consent-actions { display: grid; grid-template-columns: 1fr 1fr; gap: var(--s1); }
+@media (max-width: 640px) { .consent-actions { width: 100%; } }
 
 /* ==========================================================================
    Etikett-Zahlenzeile (wie CARBS | NET WT. auf der Packung)
@@ -429,6 +428,8 @@ p { max-width: 64ch; }
 .footer-links { display: flex; flex-wrap: wrap; gap: var(--s1) var(--s3); }
 .footer-links a { display: inline-flex; align-items: center; min-height: 44px; font-size: 0.9375rem; font-weight: 500; color: var(--text); }
 .footer-links a:hover { color: var(--accent); }
+.footer-cookie { min-height: 44px; padding: 0; background: none; border: 0; font-size: 0.9375rem; font-weight: 500; color: var(--text); text-decoration: underline; cursor: pointer; }
+.footer-cookie:hover { color: var(--accent); }
 
 /* ==========================================================================
    Breakpoints
@@ -446,8 +447,8 @@ p { max-width: 64ch; }
 }
 
 @media (max-width: 640px) {
-  :root { --header-h: 66px; }
-  .banner { height: calc(100vh - 66px); height: calc(100dvh - 66px); min-height: 420px; }
+  :root { --row-h: 66px; }
+  .banner { height: calc(100vh - var(--header-h)); height: calc(100dvh - var(--header-h)); min-height: 420px; }
   .buy-section { padding-top: var(--s4); }
   .buy-frame { padding: var(--s2); }
   .statement { padding: var(--s7) 0 var(--s6); }

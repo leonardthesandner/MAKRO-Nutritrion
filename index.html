@@ -5,12 +5,13 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>makro. — Performance Nutrition, wissenschaftlich entwickelt</title>
 <meta name="description" content="makro. n°1 liefert 30g Carbs pro Sachet aus einer Maltodextrin-Isomaltulose-Fructose-Matrix (2:1 Carb-Mix) für gleichmäßige Energiefreisetzung ohne Blutzucker-Crash.">
-<link rel="stylesheet" href="styles.css?v=18">
+<link rel="stylesheet" href="styles.css?v=20">
 </head>
 <body>
 <a class="skip" href="#main">Zum Inhalt springen</a>
 
 <header class="site-header">
+  <p class="announce">Versandkostenfrei ab 40&nbsp;€</p>
   <div class="wrap header-row">
     <a href="/" class="logo" aria-label="makro. Startseite">makro<span class="dot">.</span></a>
     <nav class="nav" aria-label="Hauptnavigation">
@@ -35,20 +36,12 @@
   <section class="banner" aria-label="makro.">
     <video src="assets/video/waves-bw.mp4" autoplay loop muted playsinline aria-hidden="true"></video>
     <p class="banner-mark">makro<span class="dot">.</span></p>
-    <button class="banner-toggle" type="button" aria-pressed="false" aria-label="Hintergrundvideo pausieren">
-      <svg class="icon-pause" viewBox="0 0 18 18" aria-hidden="true"><rect x="3" y="2" width="4" height="14" rx="1"/><rect x="11" y="2" width="4" height="14" rx="1"/></svg>
-      <svg class="icon-play" viewBox="0 0 18 18" aria-hidden="true"><path d="M4 2l12 7-12 7z"/></svg>
-    </button>
   </section>
 
   <section class="buy-section" id="kaufen" aria-labelledby="buy-title">
     <div class="wrap">
-      <div class="buy-frame on-dark">
-        <div class="buy-frame-head">
-          <p class="buy-frame-title" aria-hidden="true">n°1</p>
-          <h2 class="buy-frame-note" id="buy-title">Versandkostenfrei ab 40&nbsp;€</h2>
-        </div>
-        <div class="buy-tile buy-picker">
+      <h2 class="sr-only" id="buy-title">Jetzt bestellen</h2>
+        <div class="buy-tile buy-solo buy-picker">
           <img src="assets/img/n1-sachet.png" alt="makro n°1 Energy Gel, Sachet in Stein-Grau mit schwarzer Schrift" class="buy-photo" width="200" height="300" loading="lazy">
           <div class="buy-tabs" role="tablist" aria-label="Packungsgröße">
             <button class="buy-tab" id="tab-single" type="button" role="tab" aria-selected="true" aria-controls="product-component-1789582864207" data-target="product-component-1789582864207">Einzeln<span>2,49&nbsp;€</span></button>
@@ -61,7 +54,6 @@
             <div id="product-component-1789582994146" class="buy-widget" role="tabpanel" aria-labelledby="tab-36"></div>
           </div>
         </div>
-      </div>
     </div>
   </section>
 
@@ -210,11 +202,12 @@
       <a href="/impressum/">Impressum</a>
       <a href="/agb/">AGB</a>
       <a href="/datenschutz/">Datenschutz</a>
+      <button type="button" class="footer-cookie" data-consent-open>Cookie-Einstellungen</button>
     </nav>
   </div>
 </footer>
 
-<script src="script.js?v=18"></script>
-<script src="assets/js/shopify-buy.js?v=5"></script>
+<script src="script.js?v=19"></script>
+<script src="assets/js/consent.js?v=1"></script>
 </body>
 </html>
