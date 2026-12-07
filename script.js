@@ -93,6 +93,24 @@ if (hours) {
   update();
 }
 
+/* Handy: Videohöhe einmal in Pixeln festschreiben, damit sie sich beim Scrollen nicht ändert,
+   wenn der Browser seine Leiste ein- oder ausfährt. Neu berechnet nur bei neuer Breite. */
+const banner = document.querySelector('.banner');
+if (banner) {
+  const phone = window.matchMedia('(max-width: 640px)');
+  let lastWidth = 0;
+  const lockBannerHeight = () => {
+    if (window.innerWidth === lastWidth) return;
+    lastWidth = window.innerWidth;
+    const header = document.querySelector('.site-header');
+    const menu = document.getElementById('navMobile');
+    const headerHeight = header.offsetHeight - (menu ? menu.offsetHeight : 0);
+    banner.style.height = phone.matches ? `${Math.max(window.innerHeight - headerHeight, 420)}px` : '';
+  };
+  lockBannerHeight();
+  window.addEventListener('resize', lockBannerHeight);
+}
+
 /* Banner-Video: steht bei Reduced Motion, pausiert außerhalb des Bildschirms */
 const bannerVideo = document.querySelector('.banner video');
 if (bannerVideo) {
