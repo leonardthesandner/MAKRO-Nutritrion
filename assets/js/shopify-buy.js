@@ -35,8 +35,8 @@
     'padding-right': '28px',
     'color': '#ffffff',
     'background-color': INK,
-    ':hover': { 'background-color': ACCENT, 'color': '#ffffff' },
-    ':focus': { 'background-color': ACCENT },
+    ':hover': { 'background-color': INK, 'color': '#ffffff' },
+    ':focus': { 'background-color': INK },
     'border-radius': '999px',
   };
 
