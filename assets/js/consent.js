@@ -1,35 +1,44 @@
-/* Cookie-Einwilligung nach Kategorien. Optionale Dienste laden erst nach Zustimmung.
-   Neuer Dienst: Kategorie ergänzen, SERVICES eintragen, VERSION erhöhen (alle werden
-   erneut gefragt) und die Datenschutzerklärung anpassen. */
+/* Cookie-Einwilligung nach Kategorien.
+   Der Warenkorb ist technisch notwendig und lädt immer; Shopifys Analyse bleibt
+   bis zur Zustimmung zu "Statistik" blockiert.
+   Neuer Dienst: bei seiner Kategorie in SERVICES eintragen, den Text anpassen,
+   VERSION erhöhen (alle werden erneut gefragt) und die Datenschutzerklärung ergänzen. */
 (function () {
   var KEY = 'makro-consent';
-  var VERSION = 1;
+  var VERSION = 2;
   var SHOP_SCRIPT = '/assets/js/shopify-buy.js?v=7';
-  var SHOP_COOKIES = ['_y', '_s', '_shopify_y', '_shopify_s'];
-  var SHOP_API = 'https://sbvt1z-1v.myshopify.com/api/2026-07/graphql.json';
-  var SHOP_TOKEN = '0bfbb908d5e1305df86a766ad9e2bf1e'; // öffentlicher Storefront-Token
+  var ANALYTICS_COOKIES = ['_y', '_s', '_shopify_y', '_shopify_s'];
+  var ANALYTICS_URL = /monorail-edge\.shopifysvc\.com|\/\.well-known\/shopify\/monorail/;
 
   var CATEGORIES = [
     { id: 'necessary', required: true, title: 'Technisch notwendig',
-      text: 'Speichert die Cookie-Auswahl, damit sie nicht bei jedem Besuch erneut abgefragt wird.' },
-    { id: 'shop', title: 'Warenkorb und Analyse',
-      text: 'Zeigt den Warenkorb direkt auf dieser Seite. Dabei werden auch Analyse-Cookies gesetzt und Daten an Dienstleister übertragen, auch außerhalb der EU.' }
+      text: 'Warenkorb und Bestellung über unseren Shop-Dienstleister sowie das Speichern der Cookie-Auswahl.' },
+    { id: 'functional', title: 'Komfort',
+      text: 'Merkt sich Einstellungen für eine bequemere Nutzung. Derzeit setzen wir hier keine zusätzlichen Dienste ein.' },
+    { id: 'statistics', title: 'Statistik',
+      text: 'Analyse-Cookies unseres Shop-Dienstleisters, um die Nutzung der Seite zu messen.' },
+    { id: 'marketing', title: 'Marketing',
+      text: 'Für Werbung und deren Erfolgsmessung. Derzeit setzen wir hier keine Dienste ein.' }
   ];
 
-  var SERVICES = {
-    shop: { load: loadShop, remove: clearShopData }
-  };
-
-  var active = {};
+  var statisticsAllowed = false;
   var banner = null;
 
+  var SERVICES = {
+    statistics: {
+      allow: function () { statisticsAllowed = true; },
+      revoke: function () {
+        var wasAllowed = statisticsAllowed;
+        statisticsAllowed = false;
+        clearAnalyticsCookies();
+        return wasAllowed; // true: Seite neu laden
+      }
+    }
+  };
+
   function read() {
-    var raw;
-    try { raw = localStorage.getItem(KEY); } catch (e) { return null; }
-    if (raw === 'all') return { shop: true };          // frühere Speicherform
-    if (raw === 'necessary') return { shop: false };
     try {
-      var data = JSON.parse(raw);
+      var data = JSON.parse(localStorage.getItem(KEY));
       return data && data.v === VERSION ? data.categories : null;
     } catch (e) { return null; }
   }
@@ -44,25 +53,58 @@
     return CATEGORIES.filter(function (c) { return !c.required; });
   }
 
-  function loadShop() {
-    document.querySelectorAll('.buy-consent').forEach(function (node) { node.remove(); });
-    var script = document.createElement('script');
-    script.src = SHOP_SCRIPT;
-    document.body.appendChild(script);
-  }
-
-  function clearShopData() {
+  function clearAnalyticsCookies() {
     var host = location.hostname.replace(/^www\./, '');
-    SHOP_COOKIES.forEach(function (name) {
+    ANALYTICS_COOKIES.forEach(function (name) {
       ['', '; domain=' + host, '; domain=.' + host].forEach(function (domain) {
         document.cookie = name + '=; Max-Age=0; path=/' + domain;
       });
     });
-    try {
-      Object.keys(localStorage).forEach(function (key) {
-        if (key !== KEY && /shopify|checkout/i.test(key)) localStorage.removeItem(key);
-      });
-    } catch (e) {}
+  }
+
+  /* Ohne Zustimmung zu "Statistik": Analyse-Cookies verwerfen und Analyse-Anfragen nicht senden. */
+  function guardAnalytics() {
+    var native = Object.getOwnPropertyDescriptor(Document.prototype, 'cookie');
+    Object.defineProperty(document, 'cookie', {
+      configurable: true,
+      get: function () { return native.get.call(document); },
+      set: function (value) {
+        var name = String(value).split('=')[0].trim();
+        var deleting = /max-age=0|1970/i.test(value);
+        if (!statisticsAllowed && !deleting && ANALYTICS_COOKIES.indexOf(name) !== -1) return;
+        native.set.call(document, value);
+      }
+    });
+
+    function blocked(url) { return !statisticsAllowed && ANALYTICS_URL.test(String(url)); }
+
+    var nativeFetch = window.fetch;
+    window.fetch = function (input, init) {
+      if (blocked(input && input.url ? input.url : input)) return Promise.resolve(new Response(null, { status: 204 }));
+      return nativeFetch.call(window, input, init);
+    };
+
+    var open = XMLHttpRequest.prototype.open;
+    var send = XMLHttpRequest.prototype.send;
+    XMLHttpRequest.prototype.open = function (method, url) {
+      this.makroBlocked = blocked(url);
+      return open.apply(this, arguments);
+    };
+    XMLHttpRequest.prototype.send = function () {
+      if (this.makroBlocked) return;
+      return send.apply(this, arguments);
+    };
+
+    if (navigator.sendBeacon) {
+      var beacon = navigator.sendBeacon.bind(navigator);
+      navigator.sendBeacon = function (url, data) { return blocked(url) ? true : beacon(url, data); };
+    }
+  }
+
+  function loadShop() {
+    var script = document.createElement('script');
+    script.src = SHOP_SCRIPT;
+    document.body.appendChild(script);
   }
 
   function apply(choice) {
@@ -70,12 +112,8 @@
     optional().forEach(function (category) {
       var service = SERVICES[category.id];
       if (!service) return;
-      if (choice[category.id]) {
-        if (!active[category.id]) { active[category.id] = true; service.load(); }
-      } else {
-        service.remove();
-        if (active[category.id]) reload = true;
-      }
+      if (choice[category.id]) service.allow();
+      else if (service.revoke()) reload = true;
     });
     if (reload) location.reload();
   }
@@ -112,9 +150,9 @@
       banner.innerHTML =
         '<div class="wrap consent-inner">' +
           '<h2 id="consent-title">Cookies</h2>' +
-          '<p>Wir nutzen technisch notwendige Speicherungen und, mit Einwilligung, Cookies für den Warenkorb und zur Analyse. ' +
-          'Dabei gehen Daten an Dienstleister, auch außerhalb der EU. Die Auswahl lässt sich jederzeit über „Cookie-Einstellungen“ ändern. ' +
-          '<a href="/datenschutz/">Datenschutzerklärung</a></p>' +
+          '<p>Technisch notwendige Cookies und Speicherungen sorgen für Warenkorb und Bestellung. Mit Einwilligung nutzen wir zusätzlich ' +
+          'Cookies für Komfort, Statistik und Marketing. Dabei gehen Daten an Dienstleister, auch außerhalb der EU. ' +
+          'Die Auswahl lässt sich jederzeit über „Cookie-Einstellungen“ ändern. <a href="/datenschutz/">Datenschutzerklärung</a></p>' +
           '<ul class="consent-cats" hidden>' +
             CATEGORIES.map(function (c) {
               var checked = c.required || current[c.id] ? ' checked' : '';
@@ -151,67 +189,6 @@
     if (moveFocus) banner.querySelector('[data-choice="necessary"]').focus();
   }
 
-  /* Bestellen ohne Cookies: erst beim Klick erzeugt Shopify einen Kassenlink. */
-  function goToCheckout(variantId, quantity) {
-    return fetch(SHOP_API, {
-      method: 'POST',
-      credentials: 'omit',
-      headers: { 'Content-Type': 'application/json', 'X-Shopify-Storefront-Access-Token': SHOP_TOKEN },
-      body: JSON.stringify({
-        query: 'mutation($lines: [CartLineInput!]!) @inContext(language: DE) { cartCreate(input: { lines: $lines }) { cart { checkoutUrl } } }',
-        variables: { lines: [{ merchandiseId: 'gid://shopify/ProductVariant/' + variantId, quantity: quantity }] }
-      })
-    })
-      .then(function (response) { return response.json(); })
-      .then(function (result) { window.location.assign(result.data.cartCreate.cart.checkoutUrl); });
-  }
-
-  function directOrder(area) {
-    var picker = area.closest('.buy-picker');
-    var box = document.createElement('div');
-    box.className = 'buy-consent';
-    box.innerHTML =
-      '<div class="qty">' +
-        '<button type="button" data-step="-1" aria-label="Menge verringern">−</button>' +
-        '<input type="number" min="1" max="20" value="1" inputmode="numeric" aria-label="Menge">' +
-        '<button type="button" data-step="1" aria-label="Menge erhöhen">+</button>' +
-      '</div>' +
-      '<button type="button" class="btn btn-primary" data-order>Zur Kasse</button>' +
-      '<p role="status">Weiter zur Kasse von Shopify. <a href="/datenschutz/">Datenschutz</a></p>';
-
-    var input = box.querySelector('input');
-    var order = box.querySelector('[data-order]');
-    var status = box.querySelector('[role="status"]');
-    function quantity() { return Math.min(20, Math.max(1, parseInt(input.value, 10) || 1)); }
-
-    box.querySelectorAll('[data-step]').forEach(function (button) {
-      button.addEventListener('click', function () {
-        input.value = Math.min(20, Math.max(1, quantity() + Number(button.dataset.step)));
-      });
-    });
-    input.addEventListener('change', function () { input.value = quantity(); });
-
-    order.addEventListener('click', function () {
-      var tab = picker.querySelector('.buy-tab[aria-selected="true"]');
-      order.disabled = true;
-      order.textContent = 'Einen Moment …';
-      goToCheckout(tab.dataset.variant, quantity()).catch(function () {
-        status.textContent = 'Die Kasse ist gerade nicht erreichbar. Bitte versuch es gleich noch einmal.';
-        order.disabled = false;
-        order.textContent = 'Zur Kasse';
-      });
-    });
-
-    window.addEventListener('pageshow', function () { order.disabled = false; order.textContent = 'Zur Kasse'; });
-    area.appendChild(box);
-  }
-
-  var stored = read();
-
-  if (!(stored && stored.shop)) {
-    document.querySelectorAll('.buy-widgets').forEach(directOrder);
-  }
-
   document.querySelectorAll('[data-consent-open]').forEach(function (button) {
     button.addEventListener('click', function () { open(true, true); });
   });
@@ -220,11 +197,13 @@
   if (cartButton) {
     cartButton.addEventListener('click', function (event) {
       event.stopPropagation(); // sonst schließt Shopify den Warenkorb sofort wieder
-      if (!active.shop) open(true);
-      else if (window.makroCart) window.makroCart.open();
+      if (window.makroCart) window.makroCart.open();
     });
   }
 
+  var stored = read();
+  guardAnalytics();
   if (stored) apply(stored);
-  else open(false);
+  else { clearAnalyticsCookies(); open(false); }
+  loadShop();
 })();
