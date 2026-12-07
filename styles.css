@@ -210,25 +210,12 @@ p { max-width: 64ch; }
 }
 
 /* ==========================================================================
-   Kaufen: schwarzer Rahmen, weiße Kachel, ein Foto, drei Packungsgrößen
+   Kaufen: ein Foto, drei Packungsgrößen
    ========================================================================== */
 .buy-section { padding: var(--s5) 0 0; }
 .buy-intro { max-width: 520px; margin: 0 auto var(--s3); }
 .buy-intro h2 { font-size: clamp(1.75rem, 1.3rem + 1.8vw, 2.5rem); margin-bottom: var(--s1); }
 .buy-intro p { color: var(--muted); }
-
-.buy-frame {
-  max-width: 520px;
-  margin-inline: auto;
-  padding: var(--s3);
-  background: var(--ink);
-  color: #fff;
-  border-radius: var(--r-frame);
-  box-shadow: 0 28px 64px rgba(0, 0, 0, 0.28);
-}
-.buy-frame-head { display: flex; align-items: baseline; justify-content: space-between; gap: var(--s2); margin-bottom: var(--s2); }
-.buy-frame-title { font-size: 2rem; font-weight: 800; letter-spacing: -0.04em; line-height: 1; }
-.buy-frame-note { font-size: 0.9375rem; font-weight: 500; letter-spacing: 0; color: var(--stone); }
 
 .buy-tile { background: #fff; color: var(--ink); border-radius: var(--r-tile); overflow: hidden; }
 .buy-photo { width: 200px; max-width: 62%; height: auto; margin: var(--s3) auto var(--s1); }
@@ -450,7 +437,6 @@ p { max-width: 64ch; }
   :root { --row-h: 66px; }
   .banner { height: calc(100vh - var(--header-h)); height: calc(100dvh - var(--header-h)); min-height: 420px; }
   .buy-section { padding-top: var(--s4); }
-  .buy-frame { padding: var(--s2); }
   .statement { padding: var(--s7) 0 var(--s6); }
   .statement .lead { margin-bottom: var(--s5); }
   .calc, .science, .pack, .detail { padding-block: var(--s6); }
