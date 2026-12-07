@@ -485,7 +485,7 @@ p { max-width: 64ch; }
   .nav { display: none; }
   .nav-toggle { display: inline-flex; }
   .header-row { position: relative; }
-  .header-cta { position: absolute; left: 50%; top: 50%; margin: 0; transform: translate(-50%, -50%); }
+  .header-cta { position: absolute; left: 50%; top: 50%; margin: 0; translate: -50% -50%; }
   .cart-btn { margin-left: auto; }
 }
 
@@ -507,7 +507,7 @@ p { max-width: 64ch; }
 @media (max-width: 359px) {
   .header-row { gap: 4px; padding-inline: 12px; }
   .logo { font-size: 1.4375rem; }
-  .header-cta { position: static; margin-inline: auto; transform: none; padding: 0 10px; }
+  .header-cta { position: static; margin-inline: auto; translate: none; padding: 0 10px; }
   .cart-btn { margin-left: 0; }
   .nav-toggle { flex-shrink: 0; }
 }

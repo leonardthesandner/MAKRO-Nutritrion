@@ -6,7 +6,7 @@
 (function () {
   var KEY = 'makro-consent';
   var VERSION = 2;
-  var SHOP_SCRIPT = '/assets/js/shopify-buy.js?v=8';
+  var SHOP_SCRIPT = '/assets/js/shopify-buy.js?v=9';
   var ANALYTICS_COOKIES = ['_y', '_s', '_shopify_y', '_shopify_s'];
   var ANALYTICS_URL = /monorail-edge\.shopifysvc\.com|\/\.well-known\/shopify\/monorail/;
 

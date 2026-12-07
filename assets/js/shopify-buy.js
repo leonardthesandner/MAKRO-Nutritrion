@@ -25,6 +25,15 @@
     lastCount = count;
   }
 
+  // Gleiches Druck-Feedback wie auf der Seite, auch innerhalb der Shopify-iframes
+  function addPressFeedback(component) {
+    var frame = component.node && component.node.querySelector('iframe');
+    var doc = frame && frame.contentDocument;
+    if (!doc || doc.makroPress || !window.makroPress) return;
+    doc.makroPress = true;
+    doc.addEventListener('click', window.makroPress, true);
+  }
+
   var buttonStyle = {
     'font-family': FONT,
     'font-size': '1rem',
@@ -59,6 +68,7 @@
       contents: { img: false, title: true, price: true, button: true },
       styles: sharedStyles,
       text: { button: 'In den Warenkorb' },
+      events: { afterRender: addPressFeedback },
     },
     modalProduct: {
       contents: { img: false, imgWithCarousel: true, button: false, buttonWithQuantity: true },
@@ -76,7 +86,12 @@
         noteDescription: 'Anmerkung zur Bestellung',
         button: 'Zur Kasse',
       },
-      events: { afterRender: updateCount },
+      events: {
+        afterRender: function (cart) {
+          updateCount(cart);
+          addPressFeedback(cart);
+        },
+      },
     },
     toggle: {
       styles: {

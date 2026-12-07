@@ -1,5 +1,18 @@
 const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
+/* Knöpfe geben beim Drücken weich nach und federn zurück.
+   Auch für die Shopify-Knöpfe in ihren iframes (siehe shopify-buy.js). */
+const pressFeedback = event => {
+  const button = event.target.closest('.btn, .buy-tab, .shopify-buy__btn');
+  if (!button || reduceMotion || !button.animate) return;
+  button.animate(
+    [{ scale: '1' }, { scale: '0.93', offset: 0.3 }, { scale: '1.025', offset: 0.7 }, { scale: '1' }],
+    { duration: 480, easing: 'ease-in-out' }
+  );
+};
+document.addEventListener('click', pressFeedback, true);
+window.makroPress = pressFeedback;
+
 /* Mobile-Navigation */
 const navToggle = document.getElementById('navToggle');
 const navMobile = document.getElementById('navMobile');
