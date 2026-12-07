@@ -120,6 +120,8 @@ p { max-width: 64ch; }
 }
 .btn-primary { background: var(--ink); color: #fff; }
 .btn-primary:hover { background: var(--accent); }
+.btn-outline { background: transparent; border-color: var(--ink); color: var(--ink); }
+.btn-outline:hover { background: var(--ink); color: #fff; }
 .btn-light { background: #fff; color: var(--ink); }
 .btn-light:hover { background: var(--stone); }
 .btn-sm { min-height: 44px; padding: 0 20px; font-size: 0.9375rem; }
@@ -286,12 +288,30 @@ p { max-width: 64ch; }
 /* ==========================================================================
    Cookie-Abfrage
    ========================================================================== */
-.consent { position: fixed; left: 0; right: 0; bottom: 0; z-index: 2147483000; max-height: 70vh; overflow: auto; background: #fff; border-top: 3px solid var(--ink); padding: var(--s3) 0; box-shadow: 0 -12px 32px rgba(0, 0, 0, 0.18); }
-.consent-row { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: var(--s2) var(--s5); }
-.consent h2 { font-size: 1.125rem; letter-spacing: -0.01em; margin-bottom: 4px; }
-.consent p { font-size: 0.9375rem; color: var(--muted); max-width: 60ch; }
-.consent-actions { display: grid; grid-template-columns: 1fr 1fr; gap: var(--s1); }
-@media (max-width: 640px) { .consent-actions { width: 100%; } }
+.consent { position: fixed; left: 0; right: 0; bottom: 0; z-index: 2147483000; max-height: 82vh; overflow: auto; background: #fff; border-top: 3px solid var(--ink); padding: var(--s3) 0; box-shadow: 0 -12px 32px rgba(0, 0, 0, 0.18); }
+.consent-inner { max-width: 760px; }
+.consent h2 { font-size: 1.25rem; letter-spacing: -0.01em; margin-bottom: 4px; }
+.consent p { font-size: 0.9375rem; color: var(--muted); max-width: none; }
+.consent-cats { margin-top: var(--s2); border-bottom: 1px solid var(--line); }
+.consent-cats[hidden] { display: none; }
+.consent-cats li { border-top: 1px solid var(--line); }
+.consent-cats label { display: flex; align-items: center; justify-content: space-between; gap: var(--s2); min-height: 56px; padding: var(--s2) 0; cursor: pointer; }
+.consent-cats strong { display: block; font-size: 0.9375rem; color: var(--ink); }
+.consent-desc { display: block; font-size: 0.875rem; line-height: 1.45; color: var(--muted); }
+.consent-cats input { appearance: none; -webkit-appearance: none; position: relative; flex-shrink: 0; width: 48px; height: 28px; margin: 0; background: #8d8b84; border-radius: var(--r-pill); cursor: pointer; transition: background-color 0.25s var(--ease); }
+.consent-cats input::after { content: ""; position: absolute; top: 3px; left: 3px; width: 22px; height: 22px; background: #fff; border-radius: 50%; transition: transform 0.25s var(--ease); }
+.consent-cats input:checked { background: var(--ink); }
+.consent-cats input:checked::after { transform: translateX(20px); }
+.consent-cats input:disabled { opacity: 0.45; cursor: default; }
+.consent-actions { display: grid; grid-template-columns: 1fr 1fr; gap: var(--s1); margin-top: var(--s2); }
+.consent-actions .btn-outline { grid-column: 1 / -1; }
+.consent-actions .btn[hidden] { display: none; }
+@media (min-width: 641px) {
+  .consent-actions { grid-template-columns: repeat(3, auto); justify-content: start; }
+  .consent-actions .btn-outline { grid-column: auto; }
+}
+@media (max-width: 640px) { .consent-actions .btn { padding: 0 12px; } }
+@media (prefers-reduced-motion: reduce) { .consent-cats input, .consent-cats input::after { transition: none; } }
 
 /* ==========================================================================
    Etikett-Zahlenzeile (wie CARBS | NET WT. auf der Packung)
