@@ -59,8 +59,9 @@
     banner.innerHTML =
       '<div class="wrap consent-row">' +
         '<div>' +
-          '<h2 id="consent-title">Cookies von Shopify</h2>' +
-          '<p>Für den Warenkorb laden wir Inhalte von Shopify. Dabei werden Cookies gesetzt, auch zur Analyse, und Daten an Shopify übertragen. ' +
+          '<h2 id="consent-title">Cookies</h2>' +
+          '<p>Wir nutzen Cookies und ähnliche Techniken für den Warenkorb und zur Analyse der Nutzung. Dabei gehen Daten an Dienstleister, auch außerhalb der EU. ' +
+          'Die Einwilligung ist freiwillig und jederzeit über „Cookie-Einstellungen“ am Seitenende widerrufbar. ' +
           'Mehr in der <a href="/datenschutz/">Datenschutzerklärung</a>.</p>' +
         '</div>' +
         '<div class="consent-actions">' +
@@ -79,7 +80,7 @@
       var note = document.createElement('div');
       note.className = 'buy-consent';
       note.innerHTML =
-        '<p>Zum Bestellen laden wir den Warenkorb von Shopify. Dabei werden Cookies gesetzt und Daten an Shopify übertragen.</p>' +
+        '<p>Zum Bestellen sind Cookies für den Warenkorb und die Analyse nötig. Dabei gehen Daten an Dienstleister, auch außerhalb der EU.</p>' +
         '<button type="button" class="btn btn-primary">Akzeptieren und bestellen</button>' +
         '<a href="/datenschutz/">Datenschutzerklärung</a>';
       note.querySelector('button').addEventListener('click', accept);
