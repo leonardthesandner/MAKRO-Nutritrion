@@ -47,6 +47,7 @@
     ':hover': { 'background-color': INK, 'color': '#ffffff' },
     ':focus': { 'background-color': INK },
     'border-radius': '999px',
+    '-webkit-tap-highlight-color': 'transparent',
   };
 
   var centered = { 'text-align': 'center', 'font-family': FONT };

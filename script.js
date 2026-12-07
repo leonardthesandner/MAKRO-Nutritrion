@@ -5,9 +5,11 @@ const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').match
 const pressFeedback = event => {
   const button = event.target.closest('.btn, .buy-tab, .shopify-buy__btn');
   if (!button || reduceMotion || !button.animate) return;
+  // Am Handy verdeckt der Finger den Anfang, deshalb dort langsamer und etwas tiefer
+  const touch = window.matchMedia('(pointer: coarse)').matches;
   button.animate(
-    [{ scale: '1' }, { scale: '0.93', offset: 0.3 }, { scale: '1.025', offset: 0.7 }, { scale: '1' }],
-    { duration: 480, easing: 'ease-in-out' }
+    [{ scale: '1' }, { scale: touch ? '0.9' : '0.93', offset: 0.35 }, { scale: '1.025', offset: 0.72 }, { scale: '1' }],
+    { duration: touch ? 850 : 480, easing: 'ease-in-out' }
   );
 };
 document.addEventListener('click', pressFeedback, true);
