@@ -3,7 +3,7 @@ const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').match
 /* Knöpfe geben beim Drücken weich nach und federn zurück.
    Auch für die Shopify-Knöpfe in ihren iframes (siehe shopify-buy.js). */
 const pressFeedback = event => {
-  const button = event.target.closest('.btn, .buy-tab, .shopify-buy__btn');
+  const button = event.target.closest('.btn, .buy-tab, .nav-toggle, .shopify-buy__btn');
   if (!button || reduceMotion || !button.animate) return;
   // Am Handy verdeckt der Finger den Anfang, deshalb dort etwas langsamer
   const touch = window.matchMedia('(pointer: coarse)').matches;
