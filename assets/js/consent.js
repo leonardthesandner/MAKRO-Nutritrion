@@ -6,12 +6,14 @@
   var VERSION = 1;
   var SHOP_SCRIPT = '/assets/js/shopify-buy.js?v=7';
   var SHOP_COOKIES = ['_y', '_s', '_shopify_y', '_shopify_s'];
+  var SHOP_API = 'https://sbvt1z-1v.myshopify.com/api/2026-07/graphql.json';
+  var SHOP_TOKEN = '0bfbb908d5e1305df86a766ad9e2bf1e'; // öffentlicher Storefront-Token
 
   var CATEGORIES = [
     { id: 'necessary', required: true, title: 'Technisch notwendig',
       text: 'Speichert die Cookie-Auswahl, damit sie nicht bei jedem Besuch erneut abgefragt wird.' },
     { id: 'shop', title: 'Warenkorb und Analyse',
-      text: 'Lädt den Warenkorb zum Bestellen. Dabei werden auch Analyse-Cookies gesetzt und Daten an Dienstleister übertragen, auch außerhalb der EU.' }
+      text: 'Zeigt den Warenkorb direkt auf dieser Seite. Dabei werden auch Analyse-Cookies gesetzt und Daten an Dienstleister übertragen, auch außerhalb der EU.' }
   ];
 
   var SERVICES = {
@@ -149,23 +151,65 @@
     if (moveFocus) banner.querySelector('[data-choice="necessary"]').focus();
   }
 
+  /* Bestellen ohne Cookies: erst beim Klick erzeugt Shopify einen Kassenlink. */
+  function goToCheckout(variantId, quantity) {
+    return fetch(SHOP_API, {
+      method: 'POST',
+      credentials: 'omit',
+      headers: { 'Content-Type': 'application/json', 'X-Shopify-Storefront-Access-Token': SHOP_TOKEN },
+      body: JSON.stringify({
+        query: 'mutation($lines: [CartLineInput!]!) @inContext(language: DE) { cartCreate(input: { lines: $lines }) { cart { checkoutUrl } } }',
+        variables: { lines: [{ merchandiseId: 'gid://shopify/ProductVariant/' + variantId, quantity: quantity }] }
+      })
+    })
+      .then(function (response) { return response.json(); })
+      .then(function (result) { window.location.assign(result.data.cartCreate.cart.checkoutUrl); });
+  }
+
+  function directOrder(area) {
+    var picker = area.closest('.buy-picker');
+    var box = document.createElement('div');
+    box.className = 'buy-consent';
+    box.innerHTML =
+      '<div class="qty">' +
+        '<button type="button" data-step="-1" aria-label="Menge verringern">−</button>' +
+        '<input type="number" min="1" max="20" value="1" inputmode="numeric" aria-label="Menge">' +
+        '<button type="button" data-step="1" aria-label="Menge erhöhen">+</button>' +
+      '</div>' +
+      '<button type="button" class="btn btn-primary" data-order>Zur Kasse</button>' +
+      '<p role="status">Weiter zur Kasse von Shopify. <a href="/datenschutz/">Datenschutz</a></p>';
+
+    var input = box.querySelector('input');
+    var order = box.querySelector('[data-order]');
+    var status = box.querySelector('[role="status"]');
+    function quantity() { return Math.min(20, Math.max(1, parseInt(input.value, 10) || 1)); }
+
+    box.querySelectorAll('[data-step]').forEach(function (button) {
+      button.addEventListener('click', function () {
+        input.value = Math.min(20, Math.max(1, quantity() + Number(button.dataset.step)));
+      });
+    });
+    input.addEventListener('change', function () { input.value = quantity(); });
+
+    order.addEventListener('click', function () {
+      var tab = picker.querySelector('.buy-tab[aria-selected="true"]');
+      order.disabled = true;
+      order.textContent = 'Einen Moment …';
+      goToCheckout(tab.dataset.variant, quantity()).catch(function () {
+        status.textContent = 'Die Kasse ist gerade nicht erreichbar. Bitte versuch es gleich noch einmal.';
+        order.disabled = false;
+        order.textContent = 'Zur Kasse';
+      });
+    });
+
+    window.addEventListener('pageshow', function () { order.disabled = false; order.textContent = 'Zur Kasse'; });
+    area.appendChild(box);
+  }
+
   var stored = read();
 
   if (!(stored && stored.shop)) {
-    document.querySelectorAll('.buy-widgets').forEach(function (area) {
-      var note = document.createElement('div');
-      note.className = 'buy-consent';
-      note.innerHTML =
-        '<p>Zum Bestellen sind die Cookies für Warenkorb und Analyse nötig. Dabei gehen Daten an Dienstleister, auch außerhalb der EU.</p>' +
-        '<button type="button" class="btn btn-primary">Akzeptieren und bestellen</button>' +
-        '<a href="/datenschutz/">Datenschutzerklärung</a>';
-      note.querySelector('button').addEventListener('click', function () {
-        var choice = read() || all(false);
-        choice.shop = true;
-        save(choice);
-      });
-      area.appendChild(note);
-    });
+    document.querySelectorAll('.buy-widgets').forEach(directOrder);
   }
 
   document.querySelectorAll('[data-consent-open]').forEach(function (button) {

@@ -282,7 +282,12 @@ p { max-width: 64ch; }
 .buy-solo { max-width: 520px; margin-inline: auto; }
 .buy-consent { display: grid; justify-items: center; gap: var(--s2); text-align: center; }
 .buy-consent p { font-size: 0.9375rem; color: var(--muted); max-width: 36ch; }
-.buy-consent a { font-size: 0.875rem; color: var(--muted); }
+.buy-consent a { color: var(--muted); }
+.buy-consent .btn:disabled { opacity: 0.6; cursor: progress; }
+.qty { display: inline-flex; align-items: center; border: 2px solid var(--ink); border-radius: var(--r-pill); }
+.qty button { width: 44px; height: 44px; padding: 0; background: none; border: 0; font-size: 1.25rem; font-weight: 700; cursor: pointer; }
+.qty input { width: 44px; height: 44px; padding: 0; text-align: center; background: none; border: 0; font: inherit; font-weight: 700; appearance: textfield; -moz-appearance: textfield; }
+.qty input::-webkit-inner-spin-button, .qty input::-webkit-outer-spin-button { -webkit-appearance: none; margin: 0; }
 .sr-only { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
 
 /* ==========================================================================
