@@ -4,7 +4,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>AGB — makro.</title>
-<link rel="stylesheet" href="../styles.css?v=21">
+<link rel="stylesheet" href="../styles.css?v=23">
 </head>
 <body>
 
@@ -20,6 +20,10 @@
       <a href="/n1/">n°1</a>
     </nav>
     <a href="/#kaufen" class="btn btn-primary btn-sm header-cta">Jetzt kaufen</a>
+    <button type="button" class="cart-btn" id="cartButton" aria-label="Warenkorb öffnen">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 8h14l-1 12.5H6L5 8z"/><path d="M8.5 10.5V7a3.5 3.5 0 0 1 7 0v3.5"/></svg>
+      <span class="cart-count" id="cartCount" hidden>0</span>
+    </button>
     <button class="nav-toggle" id="navToggle" type="button" aria-label="Menü öffnen" aria-expanded="false" aria-controls="navMobile">
       <span class="nav-toggle-bars"></span>
     </button>
@@ -145,6 +149,6 @@
 </footer>
 
 <script src="../script.js?v=19"></script>
-<script src="../assets/js/consent.js?v=1"></script>
+<script src="../assets/js/consent.js?v=3"></script>
 </body>
 </html>

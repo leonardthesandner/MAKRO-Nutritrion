@@ -1,7 +1,7 @@
 /* Einwilligung: Shopify (Cookies + Datenübertragung) wird erst nach "Akzeptieren" geladen. */
 (function () {
   var KEY = 'makro-consent';
-  var SHOP_SCRIPT = '/assets/js/shopify-buy.js?v=6';
+  var SHOP_SCRIPT = '/assets/js/shopify-buy.js?v=7';
   var SHOP_COOKIES = ['_y', '_s', '_shopify_y', '_shopify_s'];
   var loaded = false;
   var banner = null;
@@ -11,7 +11,7 @@
 
   function loadShop() {
     document.querySelectorAll('.buy-consent').forEach(function (node) { node.remove(); });
-    if (loaded || !document.querySelector('.buy-picker')) return;
+    if (loaded) return;
     loaded = true;
     var script = document.createElement('script');
     script.src = SHOP_SCRIPT;
@@ -90,6 +90,15 @@
   document.querySelectorAll('[data-consent-open]').forEach(function (button) {
     button.addEventListener('click', function () { open(true); });
   });
+
+  var cartButton = document.getElementById('cartButton');
+  if (cartButton) {
+    cartButton.addEventListener('click', function (event) {
+      event.stopPropagation(); // sonst schließt Shopify den Warenkorb sofort wieder
+      if (read() !== 'all') open(true);
+      else if (window.makroCart) window.makroCart.open();
+    });
+  }
 
   if (read() === 'all') loadShop();
   else if (!read()) open(false);

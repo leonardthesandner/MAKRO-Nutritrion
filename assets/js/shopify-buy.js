@@ -6,6 +6,25 @@
   var INK = '#000000';
   var ACCENT = '#55534d';
 
+  var lastCount = null;
+
+  function updateCount(cart) {
+    var button = document.getElementById('cartButton');
+    var badge = document.getElementById('cartCount');
+    if (!button || !badge) return;
+    var items = (cart.model && cart.model.lineItems) || [];
+    var count = items.reduce(function (sum, item) { return sum + item.quantity; }, 0);
+    badge.textContent = count;
+    badge.hidden = count === 0;
+    button.setAttribute('aria-label', count ? 'Warenkorb öffnen, ' + count + ' Artikel' : 'Warenkorb öffnen');
+    if (lastCount !== null && count > lastCount) {
+      button.classList.remove('is-bumping');
+      void button.offsetWidth;
+      button.classList.add('is-bumping');
+    }
+    lastCount = count;
+  }
+
   var buttonStyle = {
     'font-family': FONT,
     'font-size': '1rem',
@@ -49,7 +68,15 @@
     option: {},
     cart: {
       styles: { button: buttonStyle },
-      text: { total: 'Zwischensumme', button: 'Zur Kasse' },
+      text: {
+        title: 'Warenkorb',
+        empty: 'Dein Warenkorb ist leer.',
+        total: 'Zwischensumme',
+        notice: 'Versandkosten werden an der Kasse berechnet.',
+        noteDescription: 'Anmerkung zur Bestellung',
+        button: 'Zur Kasse',
+      },
+      events: { afterRender: updateCount },
     },
     toggle: {
       styles: {
@@ -74,6 +101,12 @@
   function init() {
     var client = ShopifyBuy.buildClient({ domain: SHOP_DOMAIN, storefrontAccessToken: STOREFRONT_TOKEN });
     ShopifyBuy.UI.onReady(client).then(function (ui) {
+      var money = '%E2%82%AC%7B%7Bamount_with_comma_separator%7D%7D';
+      window.makroCart = { open: function () { ui.openCart(); } };
+      // Auf Seiten ohne Produkt nur den Warenkorb anlegen
+      if (!document.querySelector('.buy-picker')) {
+        ui.createComponent('cart', { moneyFormat: money, options: options });
+      }
       products.forEach(function (p) {
         var node = document.getElementById(p.nodeId);
         if (!node) return;

@@ -143,6 +143,36 @@ p { max-width: 64ch; }
 .nav a:hover { color: var(--ink); }
 .header-cta { margin-left: auto; }
 
+.cart-btn { position: relative; display: grid; place-items: center; flex-shrink: 0; width: 44px; height: 44px; padding: 0; background: none; border: 0; color: var(--ink); cursor: pointer; }
+.cart-btn svg { width: 26px; height: 26px; fill: none; stroke: currentColor; stroke-width: 2; stroke-linejoin: round; stroke-linecap: round; transform-origin: 50% 20%; transition: transform 0.3s var(--ease); }
+.cart-btn:hover svg { transform: translateY(-2px); }
+.cart-count { position: absolute; top: 1px; right: -1px; min-width: 20px; height: 20px; padding: 0 4px; display: grid; place-items: center; background: var(--ink); color: #fff; border: 2px solid var(--paper); border-radius: var(--r-pill); font-size: 0.6875rem; font-weight: 700; line-height: 1; }
+.cart-count[hidden] { display: none; }
+@keyframes cart-swing {
+  0%, 100% { transform: none; }
+  20% { transform: rotate(-16deg) scale(1.15); }
+  40% { transform: rotate(12deg) scale(1.15); }
+  60% { transform: rotate(-8deg) scale(1.08); }
+  80% { transform: rotate(4deg); }
+}
+@keyframes cart-pop {
+  0% { transform: scale(0.4); }
+  60% { transform: scale(1.35); }
+  100% { transform: none; }
+}
+.cart-btn.is-bumping svg { animation: cart-swing 0.9s var(--ease); }
+.cart-btn.is-bumping .cart-count { animation: cart-pop 0.6s var(--ease); }
+
+/* Shopifys seitlicher Knopf wird durch das Symbol im Header ersetzt; Schublade gleitet ruhiger */
+.shopify-buy-frame--toggle { display: none !important; }
+.shopify-buy-frame--cart { transition-duration: 0.6s !important; }
+
+@media (prefers-reduced-motion: reduce) {
+  .nav-toggle-bars, .nav-toggle-bars::before, .nav-toggle-bars::after, .nav-mobile, .nav-mobile.is-open, .cart-btn svg { transition: none; }
+  .cart-btn.is-bumping svg, .cart-btn.is-bumping .cart-count { animation: none; }
+  .shopify-buy-frame--cart { transition-duration: 0s !important; }
+}
+
 .nav-toggle {
   display: none;
   align-items: center;
@@ -160,7 +190,7 @@ p { max-width: 64ch; }
   width: 16px;
   height: 2px;
   background: var(--ink);
-  transition: transform 0.2s var(--ease), background-color 0.2s var(--ease);
+  transition: transform 0.55s var(--ease), background-color 0.55s var(--ease);
 }
 .nav-toggle-bars { position: relative; }
 .nav-toggle-bars::before, .nav-toggle-bars::after { content: ""; position: absolute; left: 0; }
@@ -170,8 +200,9 @@ p { max-width: 64ch; }
 .nav-toggle[aria-expanded="true"] .nav-toggle-bars::before { transform: translateY(5px) rotate(45deg); }
 .nav-toggle[aria-expanded="true"] .nav-toggle-bars::after { transform: translateY(-5px) rotate(-45deg); }
 
-.nav-mobile { display: none; flex-direction: column; border-top: 1px solid var(--line); background: var(--paper); }
-.nav-mobile.is-open { display: flex; }
+.nav-mobile { display: flex; flex-direction: column; max-height: 0; overflow: hidden; visibility: hidden; background: var(--paper); transition: max-height 0.6s var(--ease), visibility 0s 0.6s; }
+.nav-mobile.is-open { max-height: 320px; visibility: visible; border-top: 1px solid var(--line); transition: max-height 0.6s var(--ease), visibility 0s; }
+.nav-mobile a { flex-shrink: 0; }
 .nav-mobile a { display: flex; align-items: center; min-height: 56px; padding-inline: var(--gutter); font-weight: 600; text-decoration: none; border-bottom: 1px solid var(--line); }
 .nav-mobile a:last-child { border-bottom: 0; }
 
@@ -428,6 +459,10 @@ p { max-width: 64ch; }
   .detail-grid { grid-template-columns: 1fr 1fr; gap: var(--s7); }
 }
 
+@media (min-width: 861px) {
+  .nav-mobile { display: none; }
+}
+
 @media (max-width: 860px) {
   .nav { display: none; }
   .nav-toggle { display: inline-flex; }
@@ -441,7 +476,8 @@ p { max-width: 64ch; }
   .statement .lead { margin-bottom: var(--s5); }
   .calc, .science, .pack, .detail { padding-block: var(--s6); }
   .label-row > div { padding: var(--s2) var(--s1); }
-  .btn-sm { padding: 0 16px; }
+  .btn-sm { padding: 0 14px; }
+  .header-row { gap: var(--s1); }
   .buy-page { padding-block: var(--s5) var(--s6); }
   .footer-row { flex-direction: column; align-items: flex-start; }
 }
