@@ -470,7 +470,7 @@ p { max-width: 64ch; }
 
 @media (max-width: 640px) {
   :root { --row-h: 66px; }
-  .banner { height: calc(100vh - var(--header-h)); height: calc(100dvh - var(--header-h)); min-height: 420px; }
+  .banner { height: calc(100vh - var(--header-h)); height: calc(100svh - var(--header-h)); min-height: 420px; }
   .buy-section { padding-top: var(--s4); }
   .statement { padding: var(--s7) 0 var(--s6); }
   .statement .lead { margin-bottom: var(--s5); }
