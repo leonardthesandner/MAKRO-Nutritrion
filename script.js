@@ -84,41 +84,6 @@ document.querySelectorAll('.buy-picker').forEach(picker => {
   });
 });
 
-/* Gel-Rechner: Verzehrempfehlung 1 bis 3 Gele pro Stunde, 30 g Carbs pro Gel */
-const hours = document.getElementById('hours');
-if (hours) {
-  const hoursOut = document.getElementById('hoursOut');
-  const gelsOut = document.getElementById('gelsOut');
-  const carbsOut = document.getElementById('carbsOut');
-  const status = document.getElementById('calcStatus');
-  const pick = document.getElementById('calcPick');
-  let packTab = 'tab-12';
-
-  const update = () => {
-    const h = Number(hours.value);
-    const min = h;
-    const max = h * 3;
-    const big = max > 12;
-    packTab = big ? 'tab-36' : 'tab-12';
-    const packName = big ? '3× 12er-Pack' : '12er-Pack';
-
-    hoursOut.textContent = h;
-    gelsOut.textContent = `${min}–${max}`;
-    carbsOut.textContent = `${min * 30}–${max * 30} g`;
-    status.textContent = `Für ${h} ${h === 1 ? 'Stunde' : 'Stunden'}: ${min} bis ${max} Gele. Das ${packName} reicht.`;
-    pick.textContent = `${packName} wählen`;
-  };
-
-  hours.addEventListener('input', update);
-  pick.addEventListener('click', () => {
-    const tab = document.getElementById(packTab);
-    if (!tab) return;
-    tab.click();
-    document.getElementById('kaufen').scrollIntoView({ behavior: reduceMotion ? 'auto' : 'smooth' });
-  });
-  update();
-}
-
 /* Handy: Videohöhe einmal in Pixeln festschreiben, damit sie sich beim Scrollen nicht ändert,
    wenn der Browser seine Leiste ein- oder ausfährt. Neu berechnet nur bei neuer Breite. */
 const banner = document.querySelector('.banner');

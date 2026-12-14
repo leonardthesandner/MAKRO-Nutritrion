@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>makro. — Performance Nutrition, wissenschaftlich entwickelt</title>
 <meta name="description" content="makro. n°1 liefert 30g Carbs pro Sachet aus einer Maltodextrin-Isomaltulose-Fructose-Matrix (2:1 Carb-Mix) für gleichmäßige Energiefreisetzung ohne Blutzucker-Crash.">
-<link rel="stylesheet" href="styles.css?v=35">
+<link rel="stylesheet" href="styles.css?v=36">
 <link rel="icon" href="/favicon.ico" sizes="48x48">
 <link rel="icon" href="/favicon.svg" type="image/svg+xml">
 <link rel="icon" href="/favicon.png" type="image/png" sizes="192x192">
@@ -40,7 +40,6 @@
   <div class="wrap header-row">
     <a href="/" class="logo" aria-label="makro. Startseite">makro<span class="dot">.</span></a>
     <nav class="nav" aria-label="Hauptnavigation">
-      <a href="#rechner">Gel-Rechner</a>
       <a href="#wissenschaft">Wissenschaft</a>
       <a href="/n1/">n°1</a>
     </nav>
@@ -54,7 +53,6 @@
     </button>
   </div>
   <nav class="nav-mobile" id="navMobile" aria-label="Mobile Navigation">
-    <a href="#rechner">Gel-Rechner</a>
     <a href="#wissenschaft">Wissenschaft</a>
     <a href="/n1/">n°1</a>
   </nav>
@@ -97,26 +95,6 @@
         <div><dt>Netto</dt><dd>60&nbsp;g</dd></div>
       </dl>
       <a class="statement-link" href="#wissenschaft">Studienlage ansehen</a>
-    </div>
-  </section>
-
-  <section class="calc on-dark" id="rechner" aria-labelledby="rechner-title">
-    <div class="wrap calc-grid">
-      <div>
-        <h2 id="rechner-title">Wie viele Gele brauchst du?</h2>
-        <p class="lead">Verzehrempfehlung: 1 bis 3 Gele pro Stunde, mit Wasser. Ein Gel liefert 30&nbsp;g Carbs.</p>
-      </div>
-      <div class="calc-panel">
-        <label class="calc-label" for="hours">Dauer deiner Belastung</label>
-        <div class="calc-hours"><output id="hoursOut" for="hours">3</output><span>Stunden</span></div>
-        <input type="range" id="hours" min="1" max="8" step="1" value="3">
-        <dl class="label-row label-row-2">
-          <div><dt>Gele</dt><dd id="gelsOut">3–9</dd></div>
-          <div><dt>Carbs</dt><dd id="carbsOut">90–270&nbsp;g</dd></div>
-        </dl>
-        <p class="calc-result" id="calcStatus" role="status" aria-atomic="true">Für 3 Stunden: 3 bis 9 Gele. Das 12er-Pack reicht.</p>
-        <button class="btn btn-light" id="calcPick" type="button">12er-Pack wählen</button>
-      </div>
     </div>
   </section>
 
@@ -236,7 +214,7 @@
   </div>
 </footer>
 
-<script src="script.js?v=26"></script>
+<script src="script.js?v=27"></script>
 <script src="assets/js/consent.js?v=10"></script>
 </body>
 </html>
